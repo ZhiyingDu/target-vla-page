@@ -1,0 +1,107 @@
+WEBVTT
+
+00:00:01.204 --> 00:00:10.539
+We introduce TARGET-VLA, a framework that retrieves task-relevant information from dense visual features to support robot action prediction.
+
+00:00:12.338 --> 00:00:15.531
+Vision foundation models encode rich object-level
+
+00:00:15.544 --> 00:00:18.017
+and geometric information across a scene.
+
+00:00:18.972 --> 00:00:22.573
+But manipulation depends on the current task and interaction.
+
+00:00:23.524 --> 00:00:28.035
+Our motivation is to connect these dense representations to action prediction
+
+00:00:28.049 --> 00:00:32.763
+through a learned interface that retrieves information with explicit spatial guidance.
+
+00:00:34.671 --> 00:00:39.766
+Our contribution is mask-guided query transformer, a learned retrieval interface
+
+00:00:39.780 --> 00:00:42.945
+between frozen vision features and action prediction.
+
+00:00:43.901 --> 00:00:48.086
+It combines complementary segmentation and depth representations.
+
+00:00:49.037 --> 00:00:52.923
+Soft object and end-effector masks guide where queries attend,
+
+00:00:53.330 --> 00:00:57.841
+while feature-dependent attention determines how visual information is aggregated.
+
+00:00:58.779 --> 00:01:03.616
+The retrieved tokens complement VLM representations and robot state,
+
+00:01:04.064 --> 00:01:07.868
+and the retrieval interface is trained together with the action expert.
+
+00:01:09.771 --> 00:01:13.290
+To evaluate manipulation performance and generalization,
+
+00:01:13.670 --> 00:01:18.086
+we evaluate the complete policy across five simulation benchmarks.
+
+00:01:19.042 --> 00:01:24.069
+TARGET-VLA shows strong overall performance without robot-action pretraining,
+
+00:01:24.572 --> 00:01:28.471
+including long-horizon task chains and zero-shot transfer
+
+00:01:28.485 --> 00:01:30.862
+under visual and language perturbations.
+
+00:01:33.638 --> 00:01:39.711
+To evaluate physical manipulation, we compare policies using the same task demonstrations.
+
+00:01:40.666 --> 00:01:46.808
+TARGET-VLA achieves eighty-three point three percent task-averaged success across three tasks,
+
+00:01:47.658 --> 00:01:51.449
+versus seventy point six percent for pi zero point five.
+
+00:01:52.386 --> 00:01:55.946
+This supports its effectiveness in these evaluated tasks.
+
+00:01:58.371 --> 00:02:02.298
+Our ablations evaluate which parts of the retrieval design matter.
+
+00:02:03.253 --> 00:02:08.036
+Both visual sources together perform best among the tested configurations.
+
+00:02:08.987 --> 00:02:13.661
+MGQT reaches eighty-four point three percent five-task success,
+
+00:02:14.511 --> 00:02:18.628
+versus seventy-seven percent for query retrieval with mask inputs.
+
+00:02:19.565 --> 00:02:23.247
+Removing attention bias or validity reduces performance,
+
+00:02:23.600 --> 00:02:25.720
+and removing both lowers it further.
+
+00:02:26.657 --> 00:02:29.945
+These results support the complete retrieval interface.
+
+00:02:32.738 --> 00:02:36.719
+Finally, we examine how guidance changes retrieval attention
+
+00:02:36.732 --> 00:02:39.056
+on five hundred matched observations.
+
+00:02:40.011 --> 00:02:42.701
+Segmentation target attention mass rises
+
+00:02:42.715 --> 00:02:45.976
+from thirty point two to seventy-eight point eight percent.
+
+00:02:47.126 --> 00:02:50.468
+This shows redistribution toward mask-defined regions,
+
+00:02:50.794 --> 00:02:53.267
+complementing the task-performance evidence.
+

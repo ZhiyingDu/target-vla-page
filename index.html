@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f7f8f4">
+  <meta name="description" content="TARGET-VLA uses mask-guided visual retrieval for robotic manipulation. Explore the method, nine AgileX robot rollouts, and the main experimental results.">
+  <title>TARGET-VLA: Mask-Guided Visual Retrieval for Robotic Manipulation</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top"><img src="assets/favicon.svg" alt="" width="34" height="34">TARGET-VLA</a>
+      <nav aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#demos">Rollouts</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="project-title">
+      <div class="shell hero-inner">
+        <h1 id="project-title" aria-label="TARGET-VLA: Mask-Guided Visual Retrieval for Robotic Manipulation">
+          <span class="hero-name">TARGET<span>-VLA</span></span>
+          <span class="hero-title">Mask-Guided Visual Retrieval for Robotic Manipulation</span>
+        </h1>
+        <ul class="authors" role="list" aria-label="Authors">
+          <li><a href="https://openreview.net/profile?id=~Zhiying_Du1" target="_blank" rel="noopener">Zhiying Du<sup>1</sup></a></li>
+          <li><a href="https://wdrink.github.io/" target="_blank" rel="noopener">Junke Wang<sup>3</sup></a></li>
+          <li><a href="https://openreview.net/profile?id=~Yaobo_Liang1" target="_blank" rel="noopener">Yaobo Liang<sup>2</sup></a></li>
+          <li><a href="https://openreview.net/profile?id=~Zhihao_Sun1" target="_blank" rel="noopener">Zhihao Sun<sup>1</sup></a></li>
+          <li><a href="https://openreview.net/profile?id=~Jiaqi_Leng2" target="_blank" rel="noopener">Jiaqi Leng<sup>1</sup></a></li>
+          <li><a href="https://openreview.net/profile?id=~Haidong_Cao1" target="_blank" rel="noopener">Haidong Cao<sup>1</sup></a></li>
+          <li><a href="https://openreview.net/profile?id=~Chengtang_Yao1" target="_blank" rel="noopener">Chengtang Yao<sup>2</sup></a></li>
+          <li><a href="https://openreview.net/profile?id=~Bei_Liu2" target="_blank" rel="noopener">Bei Liu<sup>2</sup></a></li>
+          <li><a href="https://openreview.net/profile?id=~Ziyi_Ye2" target="_blank" rel="noopener">Ziyi Ye<sup>1</sup></a></li>
+          <li><a href="https://openreview.net/profile?id=~Jiaolong_Yang3" target="_blank" rel="noopener">Jiaolong Yang<sup>2</sup></a></li>
+          <li><a href="https://openreview.net/profile?id=~Zuxuan_Wu1" target="_blank" rel="noopener">Zuxuan Wu<sup>1</sup></a></li>
+        </ul>
+        <ul class="affiliations" role="list" aria-label="Affiliations">
+          <li><sup>1</sup> Fudan University</li>
+          <li><sup>2</sup> Microsoft Research Asia</li>
+          <li><sup>3</sup> ByteDance Seed</li>
+        </ul>
+        <div class="hero-resources" role="group" aria-label="Project resources">
+          <a class="button resource-link" id="paper-link">Paper <span class="resource-pending">Pending</span></a>
+          <a class="button resource-link" id="code-link">Code <span class="resource-pending">Pending</span></a>
+          <a class="button resource-link" id="models-link">Models <span class="resource-pending">Pending</span></a>
+        </div>
+      </div>
+    </section>
+    <div class="shell">
+      <a class="hero-media" href="#demos" aria-label="View the cup-hanging robot rollout">
+        <img src="assets/hero.webp" alt="" width="1440" height="748" fetchpriority="high">
+        <div class="hero-media-copy">
+          <p>AgileX · In-domain rollout</p>
+          <strong>Hang the cups on the rack.</strong>
+          <span class="hero-media-cta">View rollout <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+
+      <dl class="metrics" aria-label="Selected results">
+        <div><dt>LIBERO</dt><dd>99.1<small>%</small><span>Average success</span></dd></div>
+        <div><dt>LIBERO-Plus</dt><dd>88.8<small>%</small><span>Zero-shot success</span></dd></div>
+        <div><dt>CALVIN ABC→D</dt><dd>4.68<small> / 5</small><span>Mean chain length</span></dd></div>
+        <div><dt>AgileX</dt><dd>83.3<small>%</small><span>In-domain task average</span></dd></div>
+      </dl>
+
+      <section class="section" id="overview" aria-labelledby="overview-title">
+        <div class="section-head">
+          <h2 id="overview-title">Overview</h2>
+        </div>
+        <div class="overview-grid">
+          <figure class="overview-video">
+            <video id="overview-video" controls playsinline preload="none" poster="assets/project-video.webp" aria-label="TARGET-VLA overview video">
+              <source src="assets/project-video.mp4" type="video/mp4">
+              <track src="assets/project-video.en.vtt" kind="captions" srclang="en" label="English">
+              <a href="assets/project-video.mp4">Open the overview video</a>
+            </video>
+          </figure>
+          <div class="chapters" aria-label="Overview video chapters">
+            <button type="button" data-seek="11.13"><span>0:11</span> Motivation <b aria-hidden="true">↗</b></button>
+            <button type="button" data-seek="33.47"><span>0:33</span> Mask-guided retrieval <b aria-hidden="true">↗</b></button>
+            <button type="button" data-seek="68.57"><span>1:08</span> Evaluation <b aria-hidden="true">↗</b></button>
+            <button type="button" data-seek="117.17"><span>1:57</span> Ablations &amp; attention <b aria-hidden="true">↗</b></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="demos" aria-labelledby="demos-title">
+        <div class="section-head">
+          <h2 id="demos-title">Real-Robot Rollouts</h2>
+        </div>
+        <div class="demo-layout">
+          <div class="demo-player">
+            <video id="demo-video" controls playsinline muted preload="none" poster="assets/demos/cup_hanging.webp" aria-label="Cup hanging">
+              <source src="assets/demos/cup_hanging.mp4" type="video/mp4">
+              <a href="assets/demos/cup_hanging.mp4">Open cup hanging rollout</a>
+            </video>
+            <div class="demo-meta" aria-live="polite">
+              <div>
+                <h3 id="demo-title">Cup hanging</h3>
+                <p id="demo-instruction">“Hang the cups on the rack.”</p>
+              </div>
+              <span class="condition" id="demo-condition">In-domain</span>
+            </div>
+          </div>
+          <div class="demo-picker">
+            <div class="demo-filters" role="group" aria-label="Filter rollouts">
+              <button type="button" aria-pressed="true" data-filter="all">All 9</button>
+              <button type="button" aria-pressed="false" data-filter="in-domain">In-domain</button>
+              <button type="button" aria-pressed="false" data-filter="transfer">Generalization</button>
+            </div>
+            <div class="demo-clips" id="demo-clips" aria-label="Choose a rollout"></div>
+            <noscript><p>Enable JavaScript to switch between rollouts, or open the individual videos.</p>
+              <ul>
+                <li><a href="assets/demos/cup_hanging.mp4">Cup hanging</a></li>
+                <li><a href="assets/demos/red_block_to_yellow_drawer.mp4">Red block to drawer</a></li>
+                <li><a href="assets/demos/blue_block_to_red_drawer.mp4">Blue block to drawer</a></li>
+                <li><a href="assets/demos/strawberry_to_white_plate.mp4">Strawberry to white plate</a></li>
+                <li><a href="assets/demos/lemon_to_yellow_plate.mp4">Lemon to yellow plate</a></li>
+                <li><a href="assets/demos/peach_to_white_plate.mp4">Peach to white plate</a></li>
+                <li><a href="assets/demos/cup_hanging_position_shift.mp4">Shifted cup positions</a></li>
+                <li><a href="assets/demos/mango_to_white_plate.mp4">Mango to white plate</a></li>
+                <li><a href="assets/demos/avocado_to_yellow_plate.mp4">Avocado to yellow plate</a></li>
+              </ul>
+            </noscript>
+          </div>
+        </div>
+        <p class="deployment-note">
+          <strong>Deployment</strong>
+          We use real-time chunking (RTC) and limit the velocity and acceleration of joint position commands for smoother motion.
+          <a href="https://www.pi.website/research/real_time_chunking" target="_blank" rel="noopener">RTC reference <span aria-hidden="true">↗</span></a>
+        </p>
+      </section>
+
+      <section class="section" id="method" aria-labelledby="method-title">
+        <div class="section-head">
+          <h2 id="method-title">Architecture</h2>
+        </div>
+        <figure class="paper-figure">
+          <a class="zoom" href="assets/figures/architecture.webp" aria-label="Enlarge the architecture diagram">
+            <img loading="lazy" src="assets/figures/architecture.webp" alt="TARGET-VLA architecture and mask-guided cross-attention schematic" width="2000" height="1276">
+          </a>
+        </figure>
+        <details class="disclosure">
+          <summary>Retrieval Examples in Simulation and on AgileX</summary>
+          <figure class="paper-figure">
+            <a class="zoom" href="assets/figures/task-guided-retrieval.webp" aria-label="Enlarge the retrieval examples">
+              <img loading="lazy" src="assets/figures/task-guided-retrieval.webp" alt="Task-conditioned retrieval examples and performance gains over the internal baseline on CALVIN and AgileX" width="2000" height="1133">
+            </a>
+          </figure>
+        </details>
+      </section>
+
+      <section class="section" id="results" aria-labelledby="results-title">
+        <div class="section-head">
+          <h2 id="results-title">Experimental Results</h2>
+        </div>
+        <div class="result-jumps" aria-label="Results sections">
+          <a href="#simulation">Simulation</a><a href="#real-results">Real robot</a><a href="#ablation">Ablations</a><a href="#attention">Attention</a>
+        </div>
+        <div class="result-group" id="simulation">
+          <h3>Simulation Benchmarks</h3>
+          <div class="table-block">
+  <div class="table-scroll" role="region" tabindex="0" aria-label="Simulation benchmark comparison, horizontally scrollable">
+    <table class="wide">
+    <caption>Table 1 · Simulation benchmark comparison</caption>
+    <thead>
+      <tr><th scope="col" rowspan="2">Method</th><th scope="col" rowspan="2">Robot PT</th><th scope="col" rowspan="2">LIBERO<br>Avg.</th><th scope="col" rowspan="2">SIMPLER<br>WidowX</th><th scope="colgroup" colspan="8">LIBERO-Plus · zero-shot</th><th scope="colgroup" colspan="2">CALVIN</th><th scope="colgroup" colspan="2">RoboDojo</th></tr>
+      <tr><th scope="col">Cam.</th><th scope="col">Robot</th><th scope="col">Lang.</th><th scope="col">Light</th><th scope="col">Backgr.</th><th scope="col">Noise</th><th scope="col">Layout</th><th scope="col">Avg.</th><th scope="col">ABC→D</th><th scope="col">D→D</th><th scope="col">Score</th><th scope="col">SR (%)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">OpenVLA</th><td>Yes</td><td>76.5</td><td>8.3</td><td>0.8</td><td>3.5</td><td>23.0</td><td>8.1</td><td>34.8</td><td>15.2</td><td>28.5</td><td>15.6</td><td>—</td><td>1.41</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">UniVLA (Bu et al.)</th><td>Yes</td><td>95.2</td><td>—</td><td>1.8</td><td>46.2</td><td>69.6</td><td>69.0</td><td>81.0</td><td>21.2</td><td>31.9</td><td>42.9</td><td>3.80</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">π₀-FAST</th><td>Yes</td><td>85.5</td><td>39.5</td><td>65.1</td><td>21.6</td><td>61.0</td><td>73.2</td><td>73.2</td><td>74.4</td><td>68.8</td><td>61.6</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">Discrete Diffusion VLA</th><td>Yes</td><td>96.3</td><td>54.2</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">HiMoE-VLA</th><td>Yes</td><td>98.0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>3.98</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">GR00T-N1.6</th><td>Yes</td><td>97.2</td><td>63.2</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>4.24</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">ABot-M0</th><td>Yes</td><td>98.6</td><td>—</td><td>60.4</td><td>67.9</td><td>86.4</td><td>96.2</td><td>91.6</td><td>86.4</td><td>82.6</td><td>80.5</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">OpenVLA-OFT</th><td>Yes</td><td>97.1</td><td>31.3</td><td>56.4</td><td>31.9</td><td>79.5</td><td>88.7</td><td>93.3</td><td>75.8</td><td>74.2</td><td>69.6</td><td>—</td><td>—</td><td>0.21</td><td>0.02</td></tr>
+      <tr><th scope="row">π₀</th><td>Yes</td><td>94.4</td><td>27.8</td><td>13.8</td><td>6.0</td><td>58.8</td><td>85.0</td><td>81.4</td><td>79.0</td><td>68.9</td><td>53.6</td><td>3.92</td><td>3.76</td><td>3.48</td><td>1.53</td></tr>
+      <tr><th scope="row">FLOWER</th><td>Yes</td><td>95.7</td><td>40.0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>4.53</td><td>4.35</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">UniVLA (Wang et al.)</th><td>Yes</td><td>95.5</td><td>69.8</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>4.41</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">Being-H0.5</th><td>Yes</td><td>98.9</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>78.5</td><td>4.48</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">StarVLA-α</th><td>No</td><td>98.8</td><td>64.6</td><td>52.5</td><td>64.3</td><td>86.2</td><td>97.8</td><td>98.1</td><td>80.2</td><td>79.1</td><td>79.7</td><td>—</td><td>—</td><td>6.40</td><td>3.24</td></tr>
+      <tr><th scope="row">Xiaomi-Robotics-0</th><td>Yes</td><td>98.7</td><td>79.2</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td><strong>4.75</strong></td><td>—</td><td>6.93</td><td>4.18</td></tr>
+      <tr><th scope="row">X-VLA</th><td>Yes</td><td>98.1</td><td>95.8</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>4.43</td><td>4.21†</td><td>10.13</td><td>6.52</td></tr>
+      <tr><th scope="row">π₀.₅</th><td>Yes</td><td>97.6</td><td>46.9</td><td>75.8</td><td><strong>79.4</strong></td><td>83.3</td><td>95.5</td><td>95.0</td><td>89.6</td><td>87.0</td><td>85.7</td><td>4.13</td><td>4.23†</td><td>11.41</td><td>6.91</td></tr>
+      <tr class="highlight"><th scope="row">TARGET-VLA</th><td>No</td><td><strong>99.1</strong></td><td><strong>99.0</strong></td><td><strong>89.7</strong></td><td>64.8</td><td><strong>89.7</strong></td><td><strong>99.5</strong></td><td><strong>99.2</strong></td><td><strong>96.4</strong></td><td><strong>87.9</strong></td><td><strong>88.8</strong></td><td>4.68</td><td><strong>4.36</strong></td><td><strong>12.51</strong></td><td><strong>8.72</strong></td></tr>
+    </tbody>
+    </table>
+  </div>
+  <p class="table-note">Success rates (%) except for CALVIN (mean chain length) and RoboDojo Score (task progress). Robot PT indicates robot-action pretraining beyond the target set. † denotes a reproduction. TARGET-VLA’s LIBERO-Plus average is count-weighted.</p>
+</div>
+          <div class="table-block">
+  <div class="table-scroll" role="region" tabindex="0" aria-label="Table 2 · Zero-shot LIBERO-Plus success rates (%)">
+    <table>
+    <caption>Table 2 · Zero-shot LIBERO-Plus success rates (%)</caption>
+    <thead><tr><th scope="col">Method</th><th scope="col">Camera</th><th scope="col">Robot</th><th scope="col">Language</th><th scope="col">Light</th><th scope="col">Background</th><th scope="col">Noise</th><th scope="col">Layout</th><th scope="col">Avg.</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Evo-Depth</th><td>47.2</td><td>49.2</td><td>78.9</td><td>88.1</td><td>76.4</td><td>77.6</td><td>69.6</td><td>69.6</td></tr>
+      <tr><th scope="row">3DThinkVLA</th><td>73.8</td><td>64.5</td><td>78.0</td><td>98.4</td><td>94.8</td><td>84.7</td><td>81.5</td><td>81.0</td></tr>
+      <tr><th scope="row">V-Link</th><td>42.8</td><td>59.1</td><td>82.8</td><td>95.7</td><td>94.9</td><td>87.8</td><td>74.4</td><td>75.0</td></tr>
+      <tr><th scope="row">GuidedVLA</th><td>73.7</td><td>51.4</td><td>62.6</td><td>94.6</td><td>89.0</td><td>85.2</td><td>79.9</td><td>75.4</td></tr>
+      <tr><th scope="row">Spatial Forcing</th><td>20.1</td><td>13.4</td><td>40.9</td><td>29.1</td><td>33.4</td><td>25.7</td><td>39.3</td><td>29.1</td></tr>
+      <tr><th scope="row">w/o Guidance</th><td>74.3</td><td>61.4</td><td>84.1</td><td>95.5</td><td>94.6</td><td>90.7</td><td>79.8</td><td>81.9</td></tr>
+      <tr class="highlight"><th scope="row">TARGET-VLA</th><td>89.7</td><td>64.8</td><td>89.7</td><td>99.5</td><td>99.2</td><td>96.4</td><td>87.9</td><td>88.8</td></tr>
+    </tbody>
+    </table>
+  </div>
+  <p class="table-note">W/o Guidance removes attention bias and DA3 validity conditioning. Our average is count-weighted. Other averages are as reported.</p>
+</div>
+        </div>
+        <div class="result-group" id="real-results">
+          <h3>Real-Robot Success Rates</h3>
+          <figure class="paper-figure chart-figure">
+            <a class="zoom" href="assets/figures/real-robot-performance.webp" aria-label="Enlarge the real-robot results chart">
+              <img loading="lazy" src="assets/figures/real-robot-performance.webp" alt="Success rates and Wilson 95% confidence intervals for four policies on three in-domain and two generalization settings" width="1500" height="1085">
+            </a>
+          </figure>
+          <div class="table-block">
+  <div class="table-scroll" role="region" tabindex="0" aria-label="Table 12 · AgileX success rates (%) and trial counts">
+    <table>
+    <caption>Table 12 · AgileX success rates (%) and trial counts</caption>
+    <thead><tr><th scope="col">Task</th><th scope="col">Setting</th><th scope="col">π₀.₅</th><th scope="col">Baseline</th><th scope="col">w/o Guidance</th><th scope="col">TARGET-VLA</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Cup hanging</th><td>In-domain</td><td>55.0 (11/20)</td><td>35.0 (7/20)</td><td>45.0 (9/20)</td><td>70.0 (14/20)</td></tr>
+      <tr><th scope="row">Block-to-drawer</th><td>In-domain</td><td>73.3 (22/30)</td><td>60.0 (18/30)</td><td>63.3 (19/30)</td><td>86.7 (26/30)</td></tr>
+      <tr><th scope="row">Fruit-to-plate</th><td>In-domain</td><td>83.3 (25/30)</td><td>76.7 (23/30)</td><td>80.0 (24/30)</td><td>93.3 (28/30)</td></tr>
+      <tr><th scope="row">Cup-position shift</th><td>Generalization</td><td>40.0 (6/15)</td><td>20.0 (3/15)</td><td>13.3 (2/15)</td><td>53.3 (8/15)</td></tr>
+      <tr><th scope="row">Unseen fruit</th><td>Generalization</td><td>70.8 (17/24)</td><td>37.5 (9/24)</td><td>54.2 (13/24)</td><td>83.3 (20/24)</td></tr>
+    </tbody>
+    </table>
+  </div>
+</div>
+        </div>
+        <div class="result-group" id="ablation">
+          <h3>CALVIN Ablation Studies</h3>
+          <div class="table-block">
+  <div class="table-scroll" role="region" tabindex="0" aria-label="Table 3a · Auxiliary visual sources">
+    <table>
+    <caption>Table 3a · Auxiliary visual sources</caption>
+    <thead><tr><th scope="col">Variant</th><th scope="col">SAM3</th><th scope="col">DA3</th><th scope="col">S@1</th><th scope="col">S@2</th><th scope="col">S@3</th><th scope="col">S@4</th><th scope="col">S@5</th><th scope="col">Avg. length</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Baseline</th><td>No</td><td>No</td><td>97.1</td><td>93.4</td><td>86.9</td><td>79.5</td><td>72.1</td><td>4.29</td></tr>
+      <tr><th scope="row">Baseline + SAM3</th><td>Yes</td><td>No</td><td>98.4</td><td>94.9</td><td>89.8</td><td>84.6</td><td>77.4</td><td>4.45</td></tr>
+      <tr><th scope="row">Baseline + DA3</th><td>No</td><td>Yes</td><td>98.0</td><td>94.6</td><td>89.0</td><td>83.5</td><td>76.7</td><td>4.42</td></tr>
+      <tr class="highlight"><th scope="row">Full</th><td>Yes</td><td>Yes</td><td>99.5</td><td>96.4</td><td>94.7</td><td>92.7</td><td>84.3</td><td>4.68</td></tr>
+    </tbody>
+    </table>
+  </div>
+  <p class="table-note">S@k is the completion rate for the first k subtasks. SAM3 and DA3 denote condition-token branches. Baseline + DA3 uses SAM3 masks.</p>
+</div>
+<div class="ablation-pair">
+<div class="table-block">
+  <div class="table-scroll" role="region" tabindex="0" aria-label="Table 3b · Visual feature integration">
+    <table>
+    <caption>Table 3b · Visual feature integration</caption>
+    <thead><tr><th scope="col">Variant</th><th scope="col">Aggregation</th><th scope="col">S@5</th><th scope="col">Avg. length</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Pooling + mask input</th><td>Pooling</td><td>75.0</td><td>4.40</td></tr>
+      <tr><th scope="row">Query retrieval + mask input</th><td>Query</td><td>77.0</td><td>4.45</td></tr>
+      <tr class="highlight"><th scope="row">Full (MGQT)</th><td>Query</td><td>84.3</td><td>4.68</td></tr>
+    </tbody>
+    </table>
+  </div>
+  <p class="table-note">Query methods use 104 tokens with the same validity conditioning. Pooling uses 164 tokens.</p>
+</div>
+<div class="table-block">
+  <div class="table-scroll" role="region" tabindex="0" aria-label="Table 3c · Internal MGQT components">
+    <table>
+    <caption>Table 3c · Internal MGQT components</caption>
+    <thead><tr><th scope="col">Variant</th><th scope="col">Bias</th><th scope="col">Validity</th><th scope="col">S@5</th><th scope="col">Avg. length</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">w/o Guidance</th><td>No</td><td>No</td><td>74.3</td><td>4.35</td></tr>
+      <tr><th scope="row">w/o Attention Bias</th><td>No</td><td>Yes</td><td>77.0</td><td>4.48</td></tr>
+      <tr><th scope="row">w/o Validity</th><td>Yes</td><td>No</td><td>82.1</td><td>4.55</td></tr>
+      <tr class="highlight"><th scope="row">Full</th><td>Yes</td><td>Yes</td><td>84.3</td><td>4.68</td></tr>
+    </tbody>
+    </table>
+  </div>
+  <p class="table-note">All variants use 104 tokens without mask concatenation. Validity covers DA3 token gating and embeddings.</p>
+</div>
+</div>
+        </div>
+        <div class="result-group" id="attention">
+          <h3>Spatial Attention Analysis</h3>
+          <figure class="paper-figure">
+            <a class="zoom" href="assets/figures/attention-comparison.webp" aria-label="Enlarge the attention comparison">
+              <img loading="lazy" src="assets/figures/attention-comparison.webp" alt="SAM3 and DA3 query attention with and without guidance for a pink-block lifting instruction" width="1850" height="629">
+            </a>
+          </figure>
+          <div class="table-block">
+  <div class="table-scroll" role="region" tabindex="0" aria-label="Table 14 · Target attention mass (%)">
+    <table>
+    <caption>Table 14 · Target attention mass (%)</caption>
+    <thead><tr><th scope="col">Target region</th><th scope="col">w/o Guidance</th><th scope="col">TARGET-VLA</th><th scope="col">Δ (pp)</th><th scope="col">Paired 95% CI (pp)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">SAM3 combined mask</th><td>30.2</td><td>78.8</td><td>+48.6</td><td>[44.6, 53.5]</td></tr>
+      <tr><th scope="row">DA3 end-effector mask</th><td>8.4</td><td>74.8</td><td>+66.4</td><td>[63.9, 69.2]</td></tr>
+      <tr><th scope="row">DA3 object mask</th><td>7.4</td><td>76.3</td><td>+69.0</td><td>[65.1, 72.9]</td></tr>
+    </tbody>
+    </table>
+  </div>
+  <p class="table-note">Differences use unrounded values. Confidence intervals resample task chains.</p>
+</div>
+          <details class="disclosure">
+            <summary>Additional Attention Visualizations</summary>
+            <div class="figure-pair">
+              <figure class="paper-figure">
+                <a class="zoom" href="assets/figures/attention-examples-1.webp" aria-label="Enlarge attention examples 1–5">
+                  <img loading="lazy" src="assets/figures/attention-examples-1.webp" alt="Five matched CALVIN attention examples including drawer closing and block lifting" width="1506" height="1745">
+                </a>
+              </figure>
+              <figure class="paper-figure">
+                <a class="zoom" href="assets/figures/attention-examples-2.webp" aria-label="Enlarge attention examples 6–10">
+                  <img loading="lazy" src="assets/figures/attention-examples-2.webp" alt="Five additional CALVIN attention examples including pushing, rotating, and stacking blocks" width="1506" height="1740">
+                </a>
+              </figure>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section" id="citation" aria-labelledby="citation-title">
+        <div class="section-head">
+          <h2 id="citation-title">Citation</h2>
+        </div>
+        <div class="citation-box">
+          <div class="citation-bar">
+            <span>BibTeX</span>
+            <button class="button button-secondary" id="copy-bibtex" type="button" aria-controls="bibtex-content" disabled>Copy BibTeX</button>
+          </div>
+          <pre><code id="bibtex-content"></code></pre>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="shell footer-inner">
+      <a class="brand" href="#top"><img src="assets/favicon.svg" alt="" width="30" height="30">TARGET-VLA</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+  <dialog id="figure-dialog" aria-label="Figure preview">
+    <div class="dialog-head">
+      <button type="button" id="close-figure" aria-label="Close figure">×</button>
+    </div>
+    <div class="dialog-body"><img id="dialog-image" alt=""></div>
+  </dialog>
+</body>
+</html>
