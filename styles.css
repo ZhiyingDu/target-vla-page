@@ -106,7 +106,7 @@ nav a:hover, .footer-inner > a:last-child:hover { color: var(--green); text-deco
 .hero-media:hover .hero-media-cta { background: var(--lime); color: var(--ink); border-color: var(--lime); }
 
 .metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 23px 0 0; border-bottom: 1px solid var(--line); }
-.metrics > div { min-width: 0; margin-block: 3px 23px; padding: 2px clamp(10px, 1.6vw, 24px) 5px; }
+.metrics > div { min-width: 0; margin-block: 3px 23px; padding: 2px clamp(12px, 1.6vw, 24px) 5px; }
 .metrics > div:first-child { padding-left: 0; }
 .metrics > div:last-child { padding-right: 0; }
 .metrics > div + div { border-left: 1px solid var(--line); }

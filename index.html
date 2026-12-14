@@ -73,7 +73,7 @@
         <div><dt>LIBERO</dt><dd>99.1<small>%</small><span>Average success</span></dd></div>
         <div><dt>LIBERO-Plus</dt><dd>88.8<small>%</small><span>Zero-shot success</span></dd></div>
         <div><dt>CALVIN ABC→D</dt><dd>4.68<small> / 5</small><span>Mean chain length</span></dd></div>
-        <div><dt>RoboDojo</dt><dd>16.53<small>%</small><span>Pooled success rate</span></dd></div>
+        <div><dt>RoboDojo</dt><dd>23.37<span>Score · 16.53% success</span></dd></div>
         <div><dt>AgileX</dt><dd>83.3<small>%</small><span>In-domain task average</span></dd></div>
       </dl>
 
@@ -201,11 +201,11 @@
       <tr><th scope="row">Xiaomi-Robotics-0</th><td>Yes</td><td>98.7</td><td>79.2</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td><strong>4.75</strong></td><td>—</td><td>6.93</td><td>4.18</td></tr>
       <tr><th scope="row">X-VLA</th><td>Yes</td><td>98.1</td><td>95.8</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>4.43</td><td>4.21†</td><td>10.13</td><td>6.52</td></tr>
       <tr><th scope="row">π₀.₅</th><td>Yes</td><td>97.6</td><td>46.9</td><td>75.8</td><td><strong>79.4</strong></td><td>83.3</td><td>95.5</td><td>95.0</td><td>89.6</td><td>87.0</td><td>85.7</td><td>4.13</td><td>4.23†</td><td>11.41</td><td>6.91</td></tr>
-      <tr class="highlight"><th scope="row">TARGET-VLA</th><td>No</td><td><strong>99.1</strong></td><td><strong>99.0</strong></td><td><strong>89.7</strong></td><td>64.8</td><td><strong>89.7</strong></td><td><strong>99.5</strong></td><td><strong>99.2</strong></td><td><strong>96.4</strong></td><td><strong>87.9</strong></td><td><strong>88.8</strong></td><td>4.68</td><td><strong>4.36</strong></td><td>23.37</td><td>16.53</td></tr>
+      <tr class="highlight"><th scope="row">TARGET-VLA</th><td>No</td><td><strong>99.1</strong></td><td><strong>99.0</strong></td><td><strong>89.7</strong></td><td>64.8</td><td><strong>89.7</strong></td><td><strong>99.5</strong></td><td><strong>99.2</strong></td><td><strong>96.4</strong></td><td><strong>87.9</strong></td><td><strong>88.8</strong></td><td>4.68</td><td><strong>4.36</strong></td><td><strong>23.37</strong></td><td><strong>16.53</strong></td></tr>
     </tbody>
     </table>
   </div>
-  <p class="table-note">Success rates (%) except for CALVIN (mean chain length) and RoboDojo Score (task progress). Robot PT indicates robot-action pretraining beyond the target set. † denotes a reproduction. TARGET-VLA’s LIBERO-Plus average is count-weighted. On RoboDojo, TARGET-VLA uses visual memory and excludes Open. It succeeds on 281 of 1,700 layouts (16.53%). The task-progress score averages the four evaluated capabilities.</p>
+  <p class="table-note">Success rates (%) except for CALVIN (mean chain length) and RoboDojo Score (task progress). Robot PT indicates robot-action pretraining beyond the target set. † denotes a reproduction. TARGET-VLA’s LIBERO-Plus average is count-weighted. On RoboDojo, TARGET-VLA uses visual memory (150k-step EMA checkpoint) and excludes Open. Score averages task progress equally across four capabilities. SR pools all 1,700 layouts (281 successes).</p>
 </div>
           <div class="table-block">
   <div class="table-scroll" role="region" tabindex="0" aria-label="Table 2 · Zero-shot LIBERO-Plus success rates (%)">
@@ -236,7 +236,7 @@
     </tbody>
     </table>
   </div>
-  <p class="table-note">We evaluated the visual-memory policy with EMA weights after 150,000 training steps. The average here gives each of the four capabilities equal weight (16.77% success). Table 1 gives each layout equal weight (16.53% success). We excluded Open.</p>
+  <p class="table-note">The four evaluated capabilities contribute equally to the average success rate here (16.77%). Table 1 counts each layout equally (16.53%). The dash marks the excluded Open category.</p>
 </div>
         </div>
         <div class="result-group" id="real-results">
